@@ -18,15 +18,16 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Configure Android SDK and Icon
+      - name: Set up Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Accept SDK licenses and install platforms
         run: |
-          SDK_PATH="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
-          echo "sdk.dir=$SDK_PATH" > local.properties
-          mkdir -p "$SDK_PATH/licenses"
-          printf "\n24333f8a63b6825ea9c5514f83c2829b004d1fee\n8933bad161af4178b1185d1a37fbf41ea5269c55\nd56f5187479451eabf01fb78af6dfcb131a6481e\n" > "$SDK_PATH/licenses/android-sdk-license"
-          yes | "$SDK_PATH/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_PATH" "platforms;android-34" "build-tools;34.0.0" || true
-          mkdir -p app/src/main/res/mipmap-hdpi
-          python3 -c "import zlib,struct; w=h=72; raw=b''.join(b'\x00'+b'\xb0\x6a\x35\xff'*w for _ in range(h)); chk=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff); open('app/src/main/res/mipmap-hdpi/ic_launcher.png','wb').write(b'\x89PNG\r\n\x1a\n'+chk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chk(b'IDAT',zlib.compress(raw))+chk(b'IEND',b''))"
+          yes | sdkmanager --licenses >/dev/null 2>&1 || true
+          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
+
+      - name: Write local.properties
+        run: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
@@ -34,10 +35,11 @@ jobs:
           gradle-version: '8.5'
 
       - name: Build Debug APK
-        run: gradle assembleDebug -Pkotlin.version=1.8.22 --stacktrace
+        run: gradle assembleDebug --stacktrace --no-daemon
 
       - name: Upload SP Mines APK
         uses: actions/upload-artifact@v4
         with:
           name: SP-Mines-App-APK
           path: app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
