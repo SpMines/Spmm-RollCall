@@ -18,6 +18,14 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+
+      - name: Generate fallback launcher icon
+        run: |
+          mkdir -p app/src/main/res/mipmap-hdpi
+          python3 -c "import zlib,struct; w=h=72; raw=b''.join(b'\x00'+b'\xb0\x6a\x35\xff'*w for _ in range(h)); chk=lambda t,d:struct.pack('>I',len(d))+t+d+struct.pack('>I',zlib.crc32(t+d)&0xffffffff); open('app/src/main/res/mipmap-hdpi/ic_launcher.png','wb').write(b'\x89PNG\r\n\x1a\n'+chk(b'IHDR',struct.pack('>IIBBBBB',w,h,8,6,0,0,0))+chk(b'IDAT',zlib.compress(raw))+chk(b'IEND',b''))"
+
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v3
         with:
