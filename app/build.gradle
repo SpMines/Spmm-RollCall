@@ -30,7 +30,32 @@ android {
     }
 }
 
+// ---- Kotlin duplicate-class fix (hard) ----
+// Error "Duplicate class kotlin.* found in kotlin-stdlib-1.8.22 AND kotlin-stdlib-jdk7/jdk8-1.6.0"
+// happens because some transitive dep still pulls the OLD split jars (1.6.0). Since Kotlin 1.8
+// the jdk7/jdk8 classes live inside the main stdlib, so the split jars must be REPLACED by it.
+// We do three things so it is bullet-proof:
+//   1. substitute: redirect any kotlin-stdlib-jdk7 / jdk8 request to the main kotlin-stdlib 1.8.22
+//   2. eachDependency: force every org.jetbrains.kotlin module to 1.8.22
+//   3. force: pin the stdlib version
+configurations.all {
+    resolutionStrategy {
+        dependencySubstitution {
+            substitute module('org.jetbrains.kotlin:kotlin-stdlib-jdk7') using module('org.jetbrains.kotlin:kotlin-stdlib:1.8.22')
+            substitute module('org.jetbrains.kotlin:kotlin-stdlib-jdk8') using module('org.jetbrains.kotlin:kotlin-stdlib:1.8.22')
+        }
+        eachDependency { details ->
+            if (details.requested.group == 'org.jetbrains.kotlin') {
+                details.useVersion '1.8.22'
+            }
+        }
+        force 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
+    }
+}
+
 dependencies {
     implementation 'androidx.appcompat:appcompat:1.6.1'
     implementation 'androidx.core:core:1.12.0'
+    // Pin stdlib explicitly so the version is unambiguous.
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.8.22'
 }
