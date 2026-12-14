@@ -20,11 +20,15 @@ jobs:
 
       - name: Set up Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          # The legacy 'tools' package was removed by Google and makes setup-android
+          # fail ("Failed to find package 'tools'"). Install nothing extra here;
+          # the required SDK pieces are installed in the next step.
+          packages: ''
 
-      - name: Accept SDK licenses and install platforms
+      - name: Install SDK platform and build-tools
         run: |
-          yes | sdkmanager --licenses >/dev/null 2>&1 || true
-          sdkmanager "platforms;android-34" "build-tools;34.0.0" "platform-tools" >/dev/null
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Write local.properties
         run: echo "sdk.dir=$ANDROID_SDK_ROOT" > local.properties
