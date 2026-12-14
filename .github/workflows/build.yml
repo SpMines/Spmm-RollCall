@@ -34,7 +34,7 @@ jobs:
           gradle-version: '8.5'
 
       - name: Build Debug APK
-        run: gradle assembleDebug --stacktrace
+        run: gradle assembleDebug -Pkotlin.version=1.8.22 --stacktrace
 
       - name: Upload SP Mines APK
         uses: actions/upload-artifact@v4
