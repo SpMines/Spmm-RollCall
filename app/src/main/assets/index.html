@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#b06a35">
-<title>SP Mines And Minerals</title>
+<title>Spmm - RollCall</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://script.google.com">
@@ -57,12 +57,14 @@ a{color:var(--copper2)}
 }
 .spin{display:inline-block;width:16px;height:16px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;vertical-align:-2px}
 
+/* ---- Fast Non-Blocking Top Progress Bar ---- */
 #fastbar{position:fixed;top:0;left:0;right:0;height:3px;z-index:10002;overflow:hidden;opacity:0;pointer-events:none;transition:opacity .15s}
 #fastbar.on{opacity:1}
 #fastbar::after{content:'';display:block;width:45%;height:100%;
   background:linear-gradient(90deg,transparent,var(--copper2),#ffe0b8,var(--copper2),transparent);
   box-shadow:0 0 12px var(--copper2);animation:fastSweep .85s cubic-bezier(.4,0,.2,1) infinite}
 
+/* ---- Animated Photo Upload Done Popup ---- */
 .up-overlay{position:fixed;inset:0;z-index:10005;background:rgba(5,5,7,.76);backdrop-filter:blur(8px);
   display:flex;align-items:center;justify-content:center;padding:18px;
   opacity:0;pointer-events:none;transition:opacity .22s ease}
@@ -85,6 +87,7 @@ a{color:var(--copper2)}
   padding:6px 14px;margin-bottom:18px;text-align:left}
 .up-meta .row{padding:7px 0;font-size:13px}
 
+/* ---- 3D Menu Icons ---- */
 .ico3d{display:inline-flex;align-items:center;justify-content:center;perspective:320px;flex-shrink:0}
 .ico3d svg{display:block;transform-style:preserve-3d;
   filter:drop-shadow(0 5px 7px rgba(0,0,0,.72)) drop-shadow(0 1px 0 rgba(255,255,255,.15));
@@ -93,6 +96,7 @@ button:hover .ico3d svg{transform:translateY(-2px) scale(1.08) rotateX(8deg) rot
 button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
   filter:drop-shadow(0 7px 12px rgba(208,138,78,.55)) drop-shadow(0 1px 0 rgba(255,255,255,.28))}
 
+/* ---- Header bar (employee topbar) ---- */
 .topbar{position:sticky;top:0;z-index:20;background:#000;color:var(--txt);
   padding:12px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:3px solid var(--copper)}
 .topbar .brandwrap{display:flex;align-items:center;gap:11px}
@@ -110,12 +114,21 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .hdr-clock span{font-size:10px;color:var(--muted);display:block}
 .wrap{max-width:460px;margin:0 auto;padding:18px 16px 96px;text-align:center}
 
+/* ---- User Greeting Banner ---- */
 .user-hero{text-align:left;margin-bottom:16px;padding:4px 2px;animation:cardIn .26s cubic-bezier(.16,1,.3,1) both}
 .user-hero h1{font-size:25px;font-weight:800;letter-spacing:-.2px;line-height:1.2;
   background:linear-gradient(135deg,#ffffff 30%,var(--beige) 100%);
   -webkit-background-clip:text;background-clip:text;color:transparent}
 .user-hero span{display:block;font-size:12px;color:var(--copper2);font-weight:500;margin-top:3px;letter-spacing:.3px}
 
+/* ---- PWA Push Banner ---- */
+.pwa-notif-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;
+  background:linear-gradient(135deg,rgba(176,106,53,.18),rgba(23,24,28,.95));
+  border:1px solid rgba(208,138,78,.35);border-radius:14px;padding:11px 14px;margin-bottom:14px;text-align:left}
+.pwa-notif-bar .txt{font-size:12px;color:var(--beige);line-height:1.35}
+.pwa-notif-bar .txt b{color:#fff;display:block;font-size:13px}
+
+/* ---- Cards ---- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);
   padding:18px;margin-bottom:16px;text-align:left;animation:cardIn .26s cubic-bezier(.16,1,.3,1) both}
 .card h2{font-size:12px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;
@@ -124,6 +137,7 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .row:last-child{border-bottom:none}
 .row .k{color:var(--muted)} .row .v{font-weight:500;color:var(--txt)}
 
+/* ---- Buttons ---- */
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
   background:linear-gradient(135deg,var(--copper),var(--copper2));color:#fff;border:none;border-radius:var(--r-sm);
   padding:15px;font-size:16px;font-weight:700;letter-spacing:.3px;
@@ -137,6 +151,7 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .btn.sm{padding:9px 14px;font-size:13px;width:auto;border-radius:11px}
 .btn-link{background:none;border:none;color:var(--muted);text-decoration:underline;font-size:13px;padding:6px}
 
+/* ---- Inputs ---- */
 .field{margin-bottom:14px;text-align:left}
 .field label{display:block;font-size:12px;color:var(--beige);margin-bottom:6px;font-weight:500}
 .field input,.field select{width:100%;padding:15px 16px;border:1px solid var(--line);border-radius:14px;
@@ -144,6 +159,7 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .field input:focus,.field select:focus{outline:none;border-color:var(--copper);box-shadow:0 0 0 3px rgba(176,106,53,.22)}
 .field input[readonly]{background:var(--charcoal);color:var(--muted)}
 
+/* ---- Employee Report Filter Bar ---- */
 .rep-bar{display:flex;flex-direction:column;gap:10px;background:var(--slate);border:1px solid var(--line);
   border-radius:14px;padding:12px;margin-bottom:14px}
 .rep-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -152,6 +168,7 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .rep-row select:focus,.rep-row input[type="date"]:focus{outline:none;border-color:var(--copper)}
 .rep-meta{display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted)}
 
+/* ---- Login ---- */
 .login-screen{min-height:100vh;display:flex;flex-direction:column;justify-content:center;
   padding:28px 22px;max-width:420px;margin:0 auto;text-align:center}
 .login-logo{text-align:center;margin-bottom:28px}
@@ -162,10 +179,12 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .login-logo b{font-size:21px;font-weight:700;display:block}
 .login-logo span{font-size:11px;color:var(--beige);text-transform:uppercase;letter-spacing:2px}
 
+/* ---- Stat grid ---- */
 .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .stat{background:var(--slate);border:1px solid var(--line);border-radius:13px;padding:14px 6px;text-align:center}
 .stat .n{font-size:24px;font-weight:700;color:var(--txt)} .stat .l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.3px}
 
+/* ---- Status pills ---- */
 .badge{display:inline-block;padding:4px 12px;border-radius:999px;font-size:12px;font-weight:700}
 .b-ontime,.b-active{background:rgba(47,168,79,.16);color:var(--ok)}
 .b-late{background:rgba(239,138,28,.16);color:var(--late)}
@@ -177,16 +196,26 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .slotrow:last-child{border-bottom:none}
 .slotrow .t{font-weight:500;font-size:15px}
 
+/* ---- Countdown ---- */
 .count{text-align:center;padding:12px 0 16px}
 .count .big{font-size:42px;font-weight:800;letter-spacing:1px;font-variant-numeric:tabular-nums;
   background:linear-gradient(135deg,var(--copper2),var(--beige));-webkit-background-clip:text;background-clip:text;color:transparent}
 .count .lbl{font-size:13px;color:var(--muted);margin-top:4px;line-height:1.4}
 .count .lbl.done-msg{color:var(--ok);font-weight:600}
 
+/* ---- Camera ---- */
 .cam-wrap{position:relative;background:#000;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;margin-bottom:14px;border:1px solid var(--line)}
 .cam-wrap video,.cam-wrap img{width:100%;height:100%;object-fit:cover;display:block}
 .gps-line{font-size:12px;color:var(--muted);text-align:center;margin-bottom:10px}
 
+/* ---- Confirmation ---- */
+.confirm{text-align:center;padding:26px 16px}
+.confirm .tick{width:72px;height:72px;border-radius:50%;background:rgba(47,168,79,.16);color:var(--ok);
+  display:flex;align-items:center;justify-content:center;font-size:40px;margin:0 auto 16px}
+.confirm h3{font-size:18px;margin-bottom:8px;color:var(--txt)}
+.confirm .submsg{font-size:13px;color:var(--beige);margin-bottom:16px}
+
+/* ---- Tab bar (3D Bottom Menu) ---- */
 .tabbar{position:fixed;bottom:0;left:0;right:0;background:rgba(8,8,10,.96);backdrop-filter:blur(14px);
   border-top:1px solid rgba(208,138,78,.22);box-shadow:0 -8px 26px rgba(0,0,0,.6);
   display:flex;max-width:460px;margin:0 auto;z-index:20}
@@ -195,6 +224,7 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 .tabbar button.active{color:var(--copper2);font-weight:700}
 .has-tabs{padding-bottom:88px}
 
+/* ---- Toast (glass, top-right) ---- */
 #toast{position:fixed;top:18px;right:16px;left:auto;transform:none;z-index:10001;
   background:rgba(22,22,25,.92);backdrop-filter:blur(10px);color:var(--txt);
   padding:13px 18px;border-radius:12px;font-size:14px;max-width:88vw;border-left:4px solid var(--copper);
@@ -203,9 +233,17 @@ button.active .ico3d svg{transform:translateY(-3px) scale(1.13);
 #toast.err{border-left-color:var(--pend)}
 #toast.ok{border-left-color:var(--ok)}
 
+/* ---- Install banner ---- */
 .note{background:var(--slate);border:1px dashed var(--line);border-radius:13px;padding:14px;font-size:13px;color:var(--muted)}
 .note b{color:var(--beige)}
 
+/* ---- Floating action button ---- */
+.fab{position:fixed;bottom:92px;right:18px;width:54px;height:54px;border-radius:50%;border:none;
+  background:linear-gradient(135deg,var(--copper),var(--copper2));color:#fff;font-size:24px;z-index:25;
+  box-shadow:0 10px 26px rgba(176,106,53,.5);transition:transform .15s}
+.fab:hover{transform:scale(1.08)}
+
+/* ============ ADMIN LAYOUT ============ */
 #modal{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;
   opacity:0;pointer-events:none;transition:opacity .15s;padding:16px}
 #modal.on{opacity:1;pointer-events:all}
@@ -275,6 +313,7 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
 <div id="fastbar"></div>
 <div id="toast"></div>
 
+<!-- Animated In-Screen Upload Done Popup -->
 <div id="upload-popup" class="up-overlay">
   <div class="up-box">
     <div class="up-badge"><span class="up-emoji">🎉</span></div>
@@ -307,12 +346,14 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
       <div id="li-id-view" style="padding:14px 16px;border-radius:14px;background:var(--charcoal);border:1px solid var(--line);color:var(--copper2);font-weight:700;letter-spacing:.5px">—</div>
       <input id="li-id" type="hidden">
     </div>
+    <!-- PIN field: opens ONLY when Google Sheet has a PIN for the selected employee -->
     <div id="pinshow" class="field" style="display:none">
       <label>Employee PIN</label>
       <input id="li-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="Enter your PIN">
     </div>
     <button class="btn" id="btn-login">Sign In ⚡</button>
   </div>
+  <button class="btn-link" id="btn-install-help">How to install this app</button>
   <div style="text-align:center;margin-top:22px">
     <a class="btn-link" id="link-admin" href="#" style="font-size:12px;color:var(--sub)">Admin Panel &rarr;</a>
   </div>
@@ -335,6 +376,15 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
       <div class="user-hero" id="user-greeting">
         <h1 id="user-greeting-title">Hello User</h1>
         <span id="user-greeting-sub">SP Mines Crusher Monitoring</span>
+      </div>
+
+      <!-- Shown when installed on Home Screen if Notification permission is not yet granted -->
+      <div id="pwa-notif-banner" class="pwa-notif-bar hidden">
+        <div class="txt">
+          <b>Enable Hourly Alerts 🔔</b>
+          <span>Get push reminders every hour on your Home Screen app.</span>
+        </div>
+        <button class="btn sm" id="btn-pwa-allow" style="flex:none">Allow</button>
       </div>
 
       <div class="card">
@@ -392,6 +442,21 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
       <canvas id="canvas" class="hidden"></canvas>
     </div>
 
+    <div id="tab-confirm" class="hidden">
+      <div class="card confirm">
+        <div class="tick">&#10003;</div>
+        <h3>PHOTO SUBMITTED SUCCESSFULLY</h3>
+        <div class="submsg">Photo upload done for this hour. Please wait for the next hour.</div>
+        <div style="text-align:left">
+          <div class="row"><span class="k">Scheduled Time</span><span class="v" id="c-sched">—</span></div>
+          <div class="row"><span class="k">Actual Upload Time</span><span class="v" id="c-upload">—</span></div>
+          <div class="row"><span class="k">Submission Status</span><span class="v" id="c-status">—</span></div>
+          <div class="row"><span class="k">GPS Status</span><span class="v" id="c-gps">—</span></div>
+        </div>
+        <button class="btn" id="btn-confirm-ok" style="margin-top:18px">Back to Dashboard</button>
+      </div>
+    </div>
+
     <div id="tab-hist" class="hidden">
       <div class="card">
         <h2>My Submission Report</h2>
@@ -438,9 +503,17 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
         <div class="row"><span class="k">Joining Date</span><span class="v" id="p-join">—</span></div>
       </div>
       <div class="card">
-        <h2>Background Hourly Alarm</h2>
-        <div class="row"><span class="k">Alarm Service</span><span class="v" id="p-alarm-stat">Active 🔔</span></div>
-        <button class="btn sm ghost" id="btn-test-alarm" style="width:100%;margin-top:10px">Test Hourly Alarm 🔔</button>
+        <h2>App &amp; Push Notifications</h2>
+        <div class="row"><span class="k">App Mode</span><span class="v" id="p-pwa-mode">Browser</span></div>
+        <div class="row"><span class="k">Push Notifications</span><span class="v" id="p-notif-stat">Checking…</span></div>
+        <div style="display:flex;gap:8px;margin-top:12px">
+          <button class="btn sm" id="btn-enable-notif" style="flex:1">Enable Notifications 🔔</button>
+          <button class="btn sm ghost" id="btn-test-notif" style="flex:1">Test Alert</button>
+        </div>
+        <div class="note" id="install-note" style="margin-top:12px">
+          <b>Android:</b> tap menu → <b>Add to Home screen</b>.<br>
+          <b>iPhone:</b> Safari → <b>Share</b> → <b>Add To Home Screen</b>.
+        </div>
       </div>
       <button class="btn ghost" id="btn-logout">Log Out</button>
     </div>
@@ -501,7 +574,7 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
 
 <div id="view-auth" class="auth">
   <div class="card">
-    <div class="auth-logo"><div class="mono">SP</div><b>SP Mines Admin</b><span id="auth-sub">Admin Panel</span></div>
+    <div class="auth-logo"><div class="mono">Sp</div><b>Spmm - AdminArea</b><span id="auth-sub">Admin Panel</span></div>
 
     <div id="form-login">
       <div class="field"><label>Admin Id</label><input id="ai-id" placeholder="admin"></div>
@@ -704,7 +777,7 @@ tbody tr:hover{background:rgba(176,106,53,.08)}
 <div id="mount"></div>
 
 <script>
-var FALLBACK_API="https://script.google.com/macros/s/AKfycbzZlPYWBtt-7dMYMasCly7v5bwMiuPyWlxwql8kv5FaDfliBk5qxKpsxtCbW_VvKrVrpg/exec";
+var FALLBACK_API="https://script.google.com/macros/s/AKfycbwdXKYJWMIjUYPsRb3KYwPeLc2sSGSpma5FofMKMsrx6U49ZN6uGLcYD5GDBOAnYBBcxQ/exec";
 var API="<?= webAppUrl ?>"; if(API.indexOf('script.google.com')<0) API=FALLBACK_API;
 (function(){
   var injected="<?= appMode ?>";
@@ -712,7 +785,7 @@ var API="<?= webAppUrl ?>"; if(API.indexOf('script.google.com')<0) API=FALLBACK_
   var mode=(injected==='admin'||injected==='employee')?injected:((params.get('app')==='admin')?'admin':'employee');
   var tpl=document.getElementById(mode==='admin'?'tpl-admin':'tpl-employee');
   document.getElementById('mount').appendChild(tpl.content.cloneNode(true));
-  document.title = mode==='admin' ? 'SP Mines Admin Panel' : 'SP Mines Employee';
+  document.title = mode==='admin' ? 'SP Mines Admin Panel' : 'Spmm - EmployeeHub';
   if(mode==='admin') initAdminApp(); else initEmployeeApp();
 })();
 
@@ -722,6 +795,7 @@ var API = "<?= webAppUrl ?>"; if(API.indexOf('script.google.com')<0) API=FALLBAC
 var TOKEN_KEY = 'spmm_emp_token';
 var SESS_CACHE_KEY = 'spmm_emp_sess_cache_v3';
 var HIST_CACHE_KEY = 'spmm_emp_hist_cache_v3';
+var NOTIF_SENT_KEY = 'spmm_pwa_notif_sent_v1';
 var state = {
   session: null,
   rosterMap: {},
@@ -733,8 +807,11 @@ var state = {
   countdownTimer: null,
   submitting: false,
   lastTickHour: null,
-  serverDoneMap: {}
+  serverDoneMap: {},
+  swReg: null
 };
+
+try{ localStorage.removeItem('spmm_uploads_v1'); }catch(e){}
 
 function readCache(key){
   try{ return JSON.parse(localStorage.getItem(key)||'null'); }catch(e){ return null; }
@@ -744,14 +821,25 @@ function writeCache(key, val){
 }
 
 function pad2(n){ return n<10 ? '0'+n : ''+n; }
+function fmt12h(h24, min){
+  var ap = h24 >= 12 ? 'PM' : 'AM';
+  var h12 = h24 % 12; if(h12 === 0) h12 = 12;
+  return pad2(h12) + ':' + pad2(min || 0) + ' ' + ap;
+}
 function getIST(){
   var d = new Date(Date.now() + 330 * 60000);
+  var yyyy = d.getUTCFullYear();
+  var mm   = d.getUTCMonth() + 1;
+  var dd   = d.getUTCDate();
+  var hh   = d.getUTCHours();
+  var mi   = d.getUTCMinutes();
+  var ss   = d.getUTCSeconds();
   return {
-    date: d.getUTCFullYear() + '-' + pad2(d.getUTCMonth()+1) + '-' + pad2(d.getUTCDate()),
-    hour: d.getUTCHours(),
-    hourKey: pad2(d.getUTCHours()),
-    min: d.getUTCMinutes(),
-    sec: d.getUTCSeconds()
+    date: yyyy + '-' + pad2(mm) + '-' + pad2(dd),
+    hour: hh,
+    hourKey: pad2(hh),
+    min: mi,
+    sec: ss
   };
 }
 function getEmpId(){
@@ -814,28 +902,172 @@ function badgeClass(st){
   return {'On Time':'b-ontime','Late':'b-late','Missed':'b-missed','Pending':'b-pending'}[st] || 'b-pending';
 }
 
-function syncNativeAlarm(sess){
+/* ============ ADD TO HOME SCREEN (PWA) PUSH NOTIFICATIONS ============ */
+function isStandalonePWA(){
   try{
-    if(window.AndroidBridge && window.AndroidBridge.syncSchedule && sess && sess.schedule){
-      var sH = parseHour24(sess.schedule.start || '05:00');
-      var eH = parseHour24(sess.schedule.end   || '18:00');
-      var wM = Number(sess.schedule.window || 10);
-      var en = (sess.monitoringEnabled !== false);
-      window.AndroidBridge.syncSchedule(sH >= 0 ? sH : 5, eH >= 0 ? eH : 18, wM, en);
+    return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+           (window.navigator && window.navigator.standalone === true) ||
+           (document.referrer && document.referrer.indexOf('android-app://') === 0);
+  }catch(e){ return false; }
+}
+
+function updatePwaNotificationUI(){
+  var standalone = isStandalonePWA();
+  var supported = ('Notification' in window);
+  var perm = supported ? Notification.permission : 'unsupported';
+
+  var modeEl = document.getElementById('p-pwa-mode');
+  if(modeEl) modeEl.textContent = standalone ? 'Installed App (Home Screen) ✓' : 'Web Browser';
+
+  var statEl = document.getElementById('p-notif-stat');
+  if(statEl){
+    if(!supported) statEl.textContent = 'Not Supported';
+    else if(perm === 'granted') statEl.textContent = 'Active 🔔';
+    else if(perm === 'denied') statEl.textContent = 'Blocked in Settings';
+    else statEl.textContent = 'Off (Tap Enable)';
+  }
+
+  var banner = document.getElementById('pwa-notif-banner');
+  if(banner){
+    banner.classList.toggle('hidden', !(standalone && supported && perm === 'default'));
+  }
+}
+
+function requestPwaNotifications(silent){
+  if(!('Notification' in window)){
+    if(!silent) toast('Notifications not supported on this browser.', true);
+    return Promise.resolve('unsupported');
+  }
+  if(Notification.permission === 'granted'){
+    updatePwaNotificationUI();
+    return Promise.resolve('granted');
+  }
+  if(Notification.permission === 'denied'){
+    updatePwaNotificationUI();
+    if(!silent) toast('Notifications blocked. Allow them in phone/browser settings.', true);
+    return Promise.resolve('denied');
+  }
+  return Notification.requestPermission().then(function(res){
+    updatePwaNotificationUI();
+    if(res === 'granted' && !silent){
+      sendPwaPush('SP Mines Alerts Enabled 🔔', 'You will receive hourly photo reminders on your Home Screen app.', 'spmm-welcome');
+      toast('Push notifications enabled!');
     }
+    return res;
+  }).catch(function(){ return 'default'; });
+}
+
+function sendPwaPush(title, body, tag){
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  var opts = {
+    body: body,
+    tag: tag || ('spmm-' + Date.now()),
+    renotify: true,
+    vibrate: [200, 100, 200]
+  };
+  try{
+    if(state.swReg && state.swReg.showNotification){
+      state.swReg.showNotification(title, opts);
+      return;
+    }
+    if(navigator.serviceWorker && navigator.serviceWorker.ready){
+      navigator.serviceWorker.ready.then(function(reg){
+        if(reg && reg.showNotification) reg.showNotification(title, opts);
+        else new Notification(title, opts);
+      }).catch(function(){
+        try{ new Notification(title, opts); }catch(e){}
+      });
+      return;
+    }
+    new Notification(title, opts);
   }catch(e){}
 }
 
-document.getElementById('btn-test-alarm').onclick = function(){
-  try{
-    if(window.AndroidBridge && window.AndroidBridge.testAlarm){
-      window.AndroidBridge.testAlarm();
-      toast('Test alarm notification triggered!');
+function wasNotifSent(key){
+  var store = readCache(NOTIF_SENT_KEY) || {};
+  return !!store[key];
+}
+function markNotifSent(key){
+  var store = readCache(NOTIF_SENT_KEY) || {};
+  var today = getIST().date;
+  Object.keys(store).forEach(function(k){
+    if(k.indexOf(today) < 0) delete store[k];
+  });
+  store[key] = 1;
+  writeCache(NOTIF_SENT_KEY, store);
+}
+
+function checkHourlyPwaNotifications(){
+  // Only push notifications when added to Home Screen (standalone PWA) & permission granted
+  if(!isStandalonePWA()) return;
+  if(!('Notification' in window) || Notification.permission !== 'granted') return;
+  var j = state.session;
+  if(!j || !j.profile || !j.monitoringEnabled) return;
+  if(isCurrentHourDone(j)) return;
+
+  var ist = getIST();
+  var startH = parseHour24((j.schedule && j.schedule.start) || '05:00');
+  var endH   = parseHour24((j.schedule && j.schedule.end)   || '18:00');
+  if(ist.hour < startH || ist.hour > endH) return;
+
+  var winMin = Math.max(1, Number((j.schedule && j.schedule.window) || 10));
+  var empId = getEmpId();
+  var empName = j.profile.name || 'Employee';
+  var slotLbl = fmt12h(ist.hour, 0);
+  var baseKey = empId + '|' + ist.date + '|' + pad2(ist.hour);
+
+  // 1. New hour started (00 to 02 min)
+  if(ist.min >= 0 && ist.min <= 2 && !wasNotifSent(baseKey + '|start')){
+    markNotifSent(baseKey + '|start');
+    sendPwaPush(
+      '⏰ Hourly Photo Due (' + slotLbl + ')',
+      'Hello ' + empName + ', please capture & upload your ' + slotLbl + ' crusher site photo within ' + winMin + ' mins.',
+      baseKey + '-start'
+    );
+  }
+  // 2. 2 minutes before On-Time window closes
+  else if(winMin >= 4 && ist.min === (winMin - 2) && !wasNotifSent(baseKey + '|win')){
+    markNotifSent(baseKey + '|win');
+    sendPwaPush(
+      '⚠️ On-Time Window Closing (' + slotLbl + ')',
+      'Only 2 minutes left to submit your ' + slotLbl + ' photo On Time!',
+      baseKey + '-win'
+    );
+  }
+  // 3. 10 minutes before hour expires (50th minute)
+  else if(ist.min === 50 && !wasNotifSent(baseKey + '|last10')){
+    markNotifSent(baseKey + '|last10');
+    sendPwaPush(
+      '🚨 Last 10 Mins for ' + slotLbl + ' Slot',
+      'Upload your photo before ' + pad2(ist.hour) + ':59 so the slot is not marked Missed.',
+      baseKey + '-last10'
+    );
+  }
+}
+
+document.getElementById('btn-pwa-allow').onclick = function(){ requestPwaNotifications(false); };
+document.getElementById('btn-enable-notif').onclick = function(){ requestPwaNotifications(false); };
+document.getElementById('btn-test-notif').onclick = function(){
+  requestPwaNotifications(true).then(function(res){
+    if(res === 'granted'){
+      var nm = (state.session && state.session.profile && state.session.profile.name) || 'User';
+      sendPwaPush('SP Mines Alert 🔔', 'Hello ' + nm + '! Hourly photo notifications are working.', 'spmm-test-' + Date.now());
+      toast('Test notification sent!');
     } else {
-      toast('Hourly alarm runs natively in the Android APK.');
+      toast('Please allow notifications first.', true);
     }
-  }catch(e){}
+  });
 };
+
+// Auto-trigger notification permission when running as installed Home Screen PWA
+if(isStandalonePWA()){
+  setTimeout(function(){ requestPwaNotifications(true); }, 800);
+  document.addEventListener('click', function _pwaGesture(){
+    if('Notification' in window && Notification.permission === 'default'){
+      requestPwaNotifications(true);
+    }
+  }, { once: true });
+}
 
 function markServerDone(empId, dateStr, hour24, rec){
   if(!empId || !dateStr || hour24 < 0) return;
@@ -893,6 +1125,7 @@ function syncHistoryLock(){
   }).catch(function(){});
 }
 
+/* ---- Animated In-Screen Upload Done Popup ---- */
 function showUploadPopup(info){
   var el = document.getElementById('upload-popup');
   if(!el) return;
@@ -919,6 +1152,7 @@ document.getElementById('upload-popup').onclick = function(e){
   if(e.target === this) closeUploadPopup();
 };
 
+/* ---- Fast Top Progress Bar ---- */
 var _fast = 0;
 function showFastBar(){ _fast++; var b=document.getElementById('fastbar'); if(b) b.classList.add('on'); }
 function hideFastBar(){ _fast=Math.max(0,_fast-1); if(_fast===0){ var b=document.getElementById('fastbar'); if(b) b.classList.remove('on'); } }
@@ -943,12 +1177,13 @@ function toast(msg, isErr){
 
 function show(id){ ['view-login','view-app'].forEach(function(v){document.getElementById(v).classList.toggle('hidden',v!==id);}); }
 function tab(name){
-  ['dash','cam','hist','profile'].forEach(function(t){
+  ['dash','cam','confirm','hist','profile'].forEach(function(t){
     document.getElementById('tab-'+t).classList.toggle('hidden',t!==name);
   });
   document.querySelectorAll('.tabbar button').forEach(function(b){
     b.classList.toggle('active', b.getAttribute('data-tab')===name);
   });
+  if(name==='profile') updatePwaNotificationUI();
 }
 
 function updNet(){
@@ -958,11 +1193,13 @@ function updNet(){
 }
 window.addEventListener('online',updNet); window.addEventListener('offline',updNet);
 
+/* ============ DYNAMIC PIN VISIBILITY FROM GOOGLE SHEET ============ */
 var ROSTER_KEY='spmm_roster_v3';
 function syncPinFieldUI(empId){
   var pinBox = document.getElementById('pinshow');
   var pinInp = document.getElementById('li-pin');
   var emp = empId ? state.rosterMap[empId] : null;
+  // Open PIN field ONLY if Google Sheet has a PIN for this employee; otherwise keep hidden
   if(emp && emp.hasPin === true){
     pinBox.style.display = 'block';
   } else {
@@ -1023,6 +1260,7 @@ document.getElementById('li-name').addEventListener('change',function(){
   if(pinInp) pinInp.value = '';
   syncPinFieldUI(id);
   if(id){
+    // Live check against Google Sheet so newly added/removed PIN reflects immediately
     loadRoster(true);
     if(state.rosterMap[id] && state.rosterMap[id].hasPin && pinInp){
       setTimeout(function(){ pinInp.focus(); }, 60);
@@ -1052,7 +1290,7 @@ document.getElementById('btn-login').onclick=function(){
     writeCache(SESS_CACHE_KEY, j);
     state.serverDoneMap = {};
     state.session=j; show('view-app'); tab('dash'); renderDash(j); updNet();
-    syncNativeAlarm(j);
+    if(isStandalonePWA()) requestPwaNotifications(true);
     if(!isCurrentHourDone(j)) syncHistoryLock();
   }).catch(function(e){
     btn.disabled=false;
@@ -1093,7 +1331,6 @@ function loadSession(){
     writeCache(SESS_CACHE_KEY, j);
     if(!hasCache){ show('view-app'); tab('dash'); updNet(); }
     renderDash(j);
-    syncNativeAlarm(j);
     if(!isCurrentHourDone(j)) syncHistoryLock();
   }).catch(function(e){
     var m = String((e && e.message) || '');
@@ -1140,6 +1377,9 @@ function updateSlotCountdown(){
       lbl.textContent = 'Current hour open — Tap to capture photo';
     }
   }
+
+  // Trigger Home Screen PWA Push Notification checks
+  checkHourlyPwaNotifications();
 }
 
 function startCountdownTimer(){
@@ -1164,6 +1404,8 @@ function renderDash(j){
   set('d-date',j.date); set('d-hours',j.schedule.start+' – '+j.schedule.end);
   set('p-name',p.name); set('p-id',p.empId); set('p-desg',p.designation||'—');
   set('p-mob',p.mobile||'—'); set('p-join',fmtJoin(p.joining));
+
+  updatePwaNotificationUI();
 
   if(Array.isArray(j.uploadedHours)){
     j.uploadedHours.forEach(function(hr){
@@ -1224,7 +1466,6 @@ function refreshDash(){
     state.session = j;
     writeCache(SESS_CACHE_KEY, j);
     renderDash(j);
-    syncNativeAlarm(j);
     if(!isCurrentHourDone(j)) syncHistoryLock();
   }).catch(function(e){
     var m = String((e && e.message) || '');
@@ -1391,6 +1632,14 @@ document.getElementById('btn-submit').onclick=function(){
       gpsStatus: j.gpsStatus || 'Recorded'
     });
 
+    if(isStandalonePWA()){
+      sendPwaPush(
+        '📸 Photo Upload Done — ' + empName,
+        finalSched + ' photo uploaded (' + finalStatus + ') at ' + finalUpload + '.',
+        empId + '|' + srvDate + '|' + pad2(srvHour) + '|done'
+      );
+    }
+
     refreshDash();
   }).catch(function(e){
     state.submitting = false;
@@ -1408,6 +1657,7 @@ document.getElementById('btn-submit').onclick=function(){
     }
   });
 };
+document.getElementById('btn-confirm-ok').onclick=function(){ tab('dash'); refreshDash(); };
 
 function renderHistoryList(list){
   var empId = getEmpId();
@@ -1507,18 +1757,10 @@ document.getElementById('btn-emp-dl-csv').onclick = function(){
     ].join(','));
   });
 
-  var csvText = lines.join('\n');
-  var fname = 'SP_Mines_' + empId + '_Report.csv';
-
-  if(window.AndroidBridge && window.AndroidBridge.downloadCsv){
-    window.AndroidBridge.downloadCsv(fname, csvText);
-    return;
-  }
-
-  var blob = new Blob(['\ufeff' + csvText], { type:'text/csv;charset=utf-8;' });
+  var blob = new Blob(['\ufeff' + lines.join('\n')], { type:'text/csv;charset=utf-8;' });
   var a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
-  a.download = fname;
+  a.download = 'SP_Mines_' + empId + '_Report.csv';
   document.body.appendChild(a);
   a.click();
   a.remove();
@@ -1554,6 +1796,28 @@ document.getElementById('btn-logout').onclick=function(){
   stopCam(); loadRoster(false); show('view-login');
 };
 
+document.getElementById('btn-install-help').onclick=function(){
+  toast('Android: menu → Add to Home screen. iPhone: Share → Add To Home Screen.');
+};
+
+/* ============ SERVICE WORKER & MANIFEST ============ */
+(function(){
+  try{
+    var sameOrigin = (API.indexOf(location.origin)===0);
+    if(sameOrigin && 'serviceWorker' in navigator){
+      navigator.serviceWorker.register(API+'?file=sw').then(function(reg){
+        state.swReg = reg;
+      }).catch(function(){});
+    } else if('serviceWorker' in navigator && location.protocol==='https:'){
+      if(navigator.serviceWorker.getRegistrations){
+        navigator.serviceWorker.getRegistrations().then(function(rs){rs.forEach(function(r){r.unregister();});}).catch(function(){});
+      }
+      if(window.caches&&caches.keys)caches.keys().then(function(ks){ks.forEach(function(k){caches.delete(k);});}).catch(function(){});
+    }
+  }catch(e){}
+})();
+(function(){ var l=document.createElement('link'); l.rel='manifest'; l.href=API+'?file=manifest'; document.head.appendChild(l); })();
+
 function tickClock(){
   var d=new Date();
   var t=document.getElementById('clk-time'), dt=document.getElementById('clk-date');
@@ -1578,6 +1842,7 @@ var S={ dashboard:null, reportRows:[], emps:[] };
 function readAdmCache(k){ try{ return JSON.parse(sessionStorage.getItem('spmm_ac_'+k)||'null'); }catch(e){ return null; } }
 function writeAdmCache(k,v){ try{ sessionStorage.setItem('spmm_ac_'+k, JSON.stringify(v)); }catch(e){} }
 
+/* ---- Fast Top Progress Bar ---- */
 var _fast=0;
 function showFastBar(){_fast++;var b=document.getElementById('fastbar');if(b)b.classList.add('on');}
 function hideFastBar(){_fast=Math.max(0,_fast-1);if(_fast===0){var b=document.getElementById('fastbar');if(b)b.classList.remove('on');}}
@@ -1836,12 +2101,7 @@ document.getElementById('btn-dl-csv').onclick=function(){
     lines.push([r.date,r.empId,q(r.name),r.scheduled,r.uploadTime,r.status,r.photoUrl,r.mapsUrl].join(','));
   });
   var type=mval('r-type'); var fname='SP Mines '+(type.charAt(0).toUpperCase()+type.slice(1))+' Report.csv';
-  var csvText = lines.join('\n');
-  if(window.AndroidBridge && window.AndroidBridge.downloadCsv){
-    window.AndroidBridge.downloadCsv(fname, csvText);
-    return;
-  }
-  dl(csvText,fname);
+  dl(lines.join('\n'),fname);
 };
 function q(s){s=String(s||'');return (s.indexOf(',')>=0||s.indexOf('"')>=0)?'"'+s.replace(/"/g,'""')+'"':s;}
 function dl(content,name){
